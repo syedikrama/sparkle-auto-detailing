@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkleClean Car Wash - Premium Car Care</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* Basic modal styles for the services display */
+        .modal {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 700px;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            color: #333;
+        }
+
+        .modal-content h3 {
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .modal-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .modal-content li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .modal-content li:last-child {
+            border-bottom: none;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 25px;
+            cursor: pointer;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: #000;
+            text-decoration: none;
+        }
+
+        .services-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .services-container>div {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        /* ---------------!!!!!!!!!!!!!!!!!!!!!!!!!---------------------- */
+
+        .footer {
+            background: #111;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .footer .brand-name {
+            font-weight: bold;
+            color: #FFD700;
+            /* gold for premium feel */
+        }
+
+        .footer .social-links {
+            margin-top: 10px;
+        }
+
+        .footer .social-links a {
+            color: #fff;
+            margin: 0 8px;
+            font-size: 1.2rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .footer .social-links a:hover {
+            color: #FFD700;
+            transform: scale(1.2);
+        }
+
+        .footer-text {
+            font-size: 0.95rem;
+        }
+
+        /* scroll */
+
+        #scrollToTop {
+            display: none;
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 99;
+            font-size: 18px;
+            background-color: #FFD700;
+            /* gold */
+            color: black;
+            border: none;
+            outline: none;
+            padding: 10px 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #scrollToTop:hover {
+            background-color: #e6c200;
+            transform: scale(1.1);
+        }
+
+        #scrollToTop i {
+            pointer-events: none;
+        }
+    </style>
+   
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="#">Sparkle Auto Detailing</a>
+            </div>
+            <nav class="nav-menu">
+                <button class="hamburger" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero-section">
+            <img src="images/back.PNG" alt="Premium Car Wash" class="hero-background-img">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <h1>Experience The Ultimate Shine</h1>
+                <p>Premium car wash and detailing services to make your vehicle look brand new.</p>
+
+            </div>
+        </section>
+
+        <section id="services" class="services-section container">
+            <h2>Our Premium Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-car-wash"></i>
+                    <h3>Exterior Wash</h3>
+                    <p>Gentle hand wash, tire shine, and exterior dry for a spotless finish.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-brush"></i>
+                    <h3>Interior Detail</h3>
+                    <p>Vacuuming, interior wipe down, window cleaning, and air freshener.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-paint-roller"></i>
+                    <h3>Premium Wax</h3>
+                    <p>High-quality wax application for lasting shine and paint protection.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-sparkles"></i>
+                    <h3>Full Detailing</h3>
+                    <p>Comprehensive cleaning inside and out, including polishing and conditioning.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="packages" class="packages-section container">
+            <h2>Our Exclusive Packages</h2>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-image-wrapper">
+                        <img src="images/img1.jpeg" alt="Presidential Ceramic" class="package-icon">
+                    </div>
+                    <h3>Presidential Ceramic</h3>
+                    <button class="btn btn-secondary view-package-btn"
+                        data-target="presidential-ceramic-modal">view</button>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-image-wrapper">
+                        <img src="images/img2.jpeg" alt="Super Steam Detail" class="package-icon">
+                    </div>
+                    <h3>The Super Steam Detail</h3>
+                    <button class="btn btn-secondary view-package-btn"
+                        data-target="super-steam-detail-modal">view</button>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-image-wrapper">
+                        <img src="images/img3.jpeg" alt="Extravaganza Detail" class="package-icon">
+                    </div>
+                    <h3>Extravaganza Detail</h3>
+                    <button class="btn btn-secondary view-package-btn"
+                        data-target="extravaganza-detail-modal">view</button>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-image-wrapper">
+                        <img src="images/img4.jpeg" alt="The Works" class="package-icon">
+                    </div>
+                    <h3>The Works</h3>
+                    <button class="btn btn-secondary view-package-btn" data-target="the-works-modal">view</button>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-image-wrapper">
+                        <img src="images/img5.jpeg" alt="Super Shampoo/Wash" class="package-icon">
+                    </div>
+                    <h3>Super Shampoo/Wash</h3>
+                    <button class="btn btn-secondary view-package-btn"
+                        data-target="super-shampoo-wash-modal">view</button>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-image-wrapper">
+                        <img src="images/img6.jpeg" alt="Super Wash" class="package-icon">
+                    </div>
+                    <h3>Super Wash</h3>
+                    <button class="btn btn-secondary view-package-btn" data-target="super-wash-modal">view</button>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-image-wrapper">
+                        <img src="images/img7.jpg" alt="Super Wax Detail+" class="package-icon">
+                    </div>
+                    <h3>Super Wax Detail+</h3>
+                    <button class="btn btn-secondary view-package-btn"
+                        data-target="super-wax-detail-modal">view</button>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-image-wrapper">
+                        <img src="images/img8.jpg" alt="Super Interior Only" class="package-icon">
+                    </div>
+                    <h3>Super Interior Only</h3>
+                    <button class="btn btn-secondary view-package-btn"
+                        data-target="super-interior-only-modal">view</button>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-image-wrapper">
+                        <img src="images/img9.jpg" alt="Super Exterior Only" class="package-icon">
+                    </div>
+                    <h3>Super Exterior Only</h3>
+                    <button class="btn btn-secondary view-package-btn"
+                        data-target="super-exterior-only-modal">view</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- <footer class="footer">
+        <div class="container">
+            <p>&copy;Sparkle Auto Detailing Car Wash. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/sparkleautodetailing77" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/sparkleautodetailing77?igsh=MWJ5cW10ejYzZ2Ntdg==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/14632275480?text=Hello%20SparkleClean!%20I%27d%20like%20to%20inquire%20about%20your%20car%20wash%20services." target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer> -->
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                &copy; <span class="brand-name">Sparkle Auto Detailing</span>. All Rights Reserved.
+            </p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/sparkleautodetailing77" target="_blank" aria-label="Facebook"><i
+                        class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/sparkleautodetailing77?igsh=MWJ5cW10ejYzZ2Ntdg==" target="_blank"
+                    aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/14632275480?text=Hello%20SparkleClean!%20I%27d%20like%20to%20inquire%20about%20your%20car%20wash%20services."
+                    target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+    <div class="social-float-buttons">
+        <a href="https://wa.me/14632275480?text=Hello%20SparkleClean!%20I%27d%20like%20to%20inquire%20about%20your%20car%20wash%20services."
+            class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com/sparkleautodetailing77" class="facebook-float" target="_blank"
+            aria-label="Visit us on Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com/sparkleautodetailing77?igsh=MWJ5cW10ejYzZ2Ntdg==" class="instagram-float"
+            target="_blank" aria-label="Visit us on Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+
+    <div id="presidential-ceramic-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Presidential Ceramic</h2>
+            <div class="services-container">
+                <div>
+                    <h3>Interior Services</h3>
+                    <ul>
+                        <li>Book Now & We'll Come</li>
+                        <li>Sanitize, Disinfect & Deodorize</li>
+                        <li>Deep Shampoo Interior</li>
+                        <li>Vacuum Carpets</li>
+                        <li>Trunk/Hatchback</li>
+                        <li>Clean & Dust</li>
+                        <li>Detail Dashboard Console</li>
+                        <li>Cupholders</li>
+                        <li>Ash Trays</li>
+                        <li>Door Pockets</li>
+                        <li>Deep Clean & Conditioning</li>
+                        <li>Leather Seats</li>
+                        <li>Clean Headliner</li>
+                        <li>UV Protectant</li>
+                        <li>Wipe-down of all</li>
+                        <li>Leather or Vinyl</li>
+                        <li>Conditioner Restoring</li>
+                        <li>Shampoo Floor Mats</li>
+                        <li>Clean Vents</li>
+                        <li>Clean All Interior</li>
+                        <li>Compartments</li>
+                        <li>Air Freshener</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Exterior Services</h3>
+                    <ul>
+                        <li>Clay Bar engineered resin compound for removal of harmful paint contaminants</li>
+                        <li>Apply High Quality Wax by hand or Orbital Polisher</li>
+                        <li>Exterior Dressing of Plastic</li>
+                        <li>Detail Rims Wheels & Tires</li>
+                        <li>Pressure Clean Wheel Wells</li>
+                        <li>Soapy Bio-degradable Wash</li>
+                        <li>Microfiber Towel Hand Dry to Protect Paint Finish</li>
+                        <li>Impeccable Windows & Mirrors</li>
+                        <li>Clean All Door Jams & Trunk Seals</li>
+                        <li>Tire Shine</li>
+                        <li>Bug & tar Removal</li>
+                        <li>Headlights Restoration</li>
+                        <li>Engine Bay Detail</li>
+                        <li>Paint Correction</li>
+                        <li>3-Step High Tech Wax, Polish & Buff</li>
+                        <li>Extreme Ceramic Wax</li>
+                        <li>Service Time: 3½-4½ hours, depending on vehicle condition & number of technicians</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="super-steam-detail-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>The Super Steam Detail</h2>
+            <div class="services-container">
+                <div>
+                    <h3>Interior Services</h3>
+                    <ul>
+                        <li>Book Now & We'll Come</li>
+                        <li>Steam Clean Carpets & Floor Mats</li>
+                        <li>Steam Clean & Conditioning Leather seats</li>
+                        <li>Deep Clean & Steam Clean Cloth Seats</li>
+                        <li>UV Protectant Wipe down of all</li>
+                        <li>Leather or Vinyl Conditioner restoring luster</li>
+                        <li>Clean Windows & Mirrors</li>
+                        <li>Steam Clean & Dust Dashboard</li>
+                        <li>Center Console Detail</li>
+                        <li>Steam Clean Cupholders</li>
+                        <li>Steam Clean Ash Trays</li>
+                        <li>Steam Clean Door Pockets</li>
+                        <li>Steam Clean Trunk/Hatchback Vacuum</li>
+                        <li>Disinfect Air Freshener Deodorizer</li>
+                        <li>Steam Clean Headliner</li>
+                        <li>Steam Clean Vents</li>
+                        <li>Steam Clean & Detail all Interior Compartments</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Exterior Services</h3>
+                    <ul>
+                        <li>Detail Wash Clean Wheels Rims & Tires</li>
+                        <li>Pressure Wash Clean Wheel Wells</li>
+                        <li>Soapy Bio-degradable Wash</li>
+                        <li>Soft Microfiber Towel Hand Dry to Protect Paint Finish</li>
+                        <li>Impeccable Windows & Mirrors</li>
+                        <li>Clean All Door Jams & Trunk Seals</li>
+                        <li>Tire Shine & Wheel Wells Dressing</li>
+                        <li>Clay Bar engineered resin for removal of harmful paint contaminants</li>
+                        <li>Apply High Quality Wax by hand or Orbital Polisher</li>
+                        <li>Exterior Dressing of Plastic</li>
+                        <li>Service Time: 2½-3 hours, depending on vehicle condition & number of technicians</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="extravaganza-detail-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Extravaganza Detail</h2>
+            <div class="services-container">
+                <div>
+                    <h3>Interior Services</h3>
+                    <ul>
+                        <li>Book Now & We'll Come</li>
+                        <li>Sanitize, Disinfect & Deodorize</li>
+                        <li>Deep Shampoo Interior</li>
+                        <li>Vacuum Carpets</li>
+                        <li>Trunk/Hatchback</li>
+                        <li>Clean & Dust</li>
+                        <li>Detail Dashboard Console</li>
+                        <li>Cupholders</li>
+                        <li>Ash Trays</li>
+                        <li>Door Pockets</li>
+                        <li>Deep Clean & Conditioning</li>
+                        <li>Leather Seats</li>
+                        <li>Clean Headliner</li>
+                        <li>UV Protectant</li>
+                        <li>Wipe-down of all</li>
+                        <li>Leather or Vinyl</li>
+                        <li>Conditioner Restoring</li>
+                        <li>Shampoo Floor Mats</li>
+                        <li>Clean Vents</li>
+                        <li>Clean All Interior</li>
+                        <li>Compartments</li>
+                        <li>Air Freshener</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Exterior Services</h3>
+                    <ul>
+                        <li>Clay Bar engineered resin compound for removal of harmful paint contaminants</li>
+                        <li>Apply High Quality Wax by hand or Orbital Polisher</li>
+                        <li>Exterior Dressing of Plastic</li>
+                        <li>Detail Rims Wheels & Tires</li>
+                        <li>Pressure Clean Wheel Wells</li>
+                        <li>Soapy Bio-degradable Wash</li>
+                        <li>Microfiber Towel Hand Dry to Protect Paint Finish</li>
+                        <li>Impeccable Windows & Mirrors</li>
+                        <li>Clean All Door Jams & Trunk Seals</li>
+                        <li>Tire Shine</li>
+                        <li>Bug & Tar Removal</li>
+                        <li>Headlights Restoration</li>
+                        <li>Engine Bay Detail</li>
+                        <li>Paint Correction</li>
+                        <li>3-Step High Tech Wax, Polish & Buff</li>
+                        <li>Extreme Ceramic Wax</li>
+                        <li>Service Time: 3½-4½ hours, depending on vehicle condition & number of technicians</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="the-works-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>The Works</h2>
+            <div class="services-container">
+                <div>
+                    <h3>Interior Services</h3>
+                    <ul>
+                        <li>Book Now & We'll Come</li>
+                        <li>Sanitize, Disinfect & Deodorize</li>
+                        <li>Deep Shampoo Interior</li>
+                        <li>Vacuum Carpets</li>
+                        <li>Trunk/Hatchback</li>
+                        <li>Clean & Dust</li>
+                        <li>Detail Dashboard Console</li>
+                        <li>Cupholders</li>
+                        <li>Ash Trays</li>
+                        <li>Door Pockets</li>
+                        <li>Deep Clean & Conditioning</li>
+                        <li>Leather Seats</li>
+                        <li>Clean Headliner</li>
+                        <li>UV Protectant</li>
+                        <li>Wipe-down of all</li>
+                        <li>Leather or Vinyl</li>
+                        <li>Conditioner Restoring</li>
+                        <li>Shampoo Floor Mats</li>
+                        <li>Clean Vents</li>
+                        <li>Clean All Interior</li>
+                        <li>Compartments</li>
+                        <li>Air Freshener</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Exterior Services</h3>
+                    <ul>
+                        <li>Clay Bar engineered resin</li>
+                        <li>Removal of harmful paint contaminants</li>
+                        <li>Apply High Quality Wax by hand or Orbital Polisher</li>
+                        <li>Exterior Dressing of Plastic</li>
+                        <li>Detail Rims Wheels & Tires</li>
+                        <li>Pressure Clean Wheel Wells</li>
+                        <li>Soapy Bio-degradable Wash</li>
+                        <li>Microfiber Towel Hand Dry to Protect Paint Finish</li>
+                        <li>Impeccable Windows & Mirrors</li>
+                        <li>Clean All Door Jams & Trunk Seals</li>
+                        <li>Tire Shine</li>
+                        <li>Bug & tar Removal</li>
+                        <li>Service Time: 2½-3 hours, depending on vehicle condition & number of technicians</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="super-shampoo-wash-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Super Shampoo/Wash</h2>
+            <div class="services-container">
+                <div>
+                    <h3>Interior Services</h3>
+                    <ul>
+                        <li>Book Now & We'll Come</li>
+                        <li>Sanitize, Disinfect & Deodorize</li>
+                        <li>Deep Shampoo Interior</li>
+                        <li>Vacuum Carpets</li>
+                        <li>Trunk/Hatchback</li>
+                        <li>Clean & Dust</li>
+                        <li>Detail Dashboard Console</li>
+                        <li>Cupholders</li>
+                        <li>Ash Trays</li>
+                        <li>Door Pockets</li>
+                        <li>Deep Clean & Conditioning</li>
+                        <li>Leather or Fabric Seats</li>
+                        <li>Clean Headliner</li>
+                        <li>UV Protectant</li>
+                        <li>Wipe-down of all</li>
+                        <li>Leather or Vinyl</li>
+                        <li>Conditioner Restoring</li>
+                        <li>Shampoo Floor Mats</li>
+                        <li>Clean Vents</li>
+                        <li>Clean All Interior</li>
+                        <li>Compartments</li>
+                        <li>Air Freshener</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Exterior Services</h3>
+                    <ul>
+                        <li>Detail Wash Rims Wheels & Tires</li>
+                        <li>Pressure Clean Wheel Wells</li>
+                        <li>Soapy Bio-degradable Wash</li>
+                        <li>Soft Microfiber Towel Hand Dry</li>
+                        <li>Impeccable Windows & Mirrors</li>
+                        <li>Clean All Door Jams & Trunk Seals</li>
+                        <li>Tire Shine</li>
+                        <li>Service Time: 1½-2 hours, depending on vehicle condition & number of technicians</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="super-wash-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Super Wash</h2>
+            <div class="services-container">
+                <div>
+                    <h3>Interior Services</h3>
+                    <ul>
+                        <li>Book Now & We'll Come</li>
+                        <li>Vacuum: Carpets, Seats</li>
+                        <li>Shampoo Floor Mats</li>
+                        <li>Trunk/Hatchback</li>
+                        <li>Clean & Dust</li>
+                        <li>Dashboard Console & All Doors Detailed</li>
+                        <li>Cupholders</li>
+                        <li>Ash Trays</li>
+                        <li>Door Pockets</li>
+                        <li>UV Protectant</li>
+                        <li>Wipe-down of all Leather or Vinyl</li>
+                        <li>Conditioner Restoring Luster</li>
+                        <li>Air Freshener</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Exterior Services</h3>
+                    <ul>
+                        <li>Detail Clean Wheels & Tires</li>
+                        <li>Pressure Clean Wheel Wells</li>
+                        <li>Complete Bio-degradable Wash</li>
+                        <li>Microfiber Towel Hand Dry to Protect Paint Finish</li>
+                        <li>Impeccable Windows & Mirrors</li>
+                        <li>Clean All Door Jams & Trunk Seals</li>
+                        <li>Tire Shine</li>
+                        <li>Clear Coat Spray Wax</li>
+                        <li>Bug & Tar Removal</li>
+                        <li>Service Time: 1½-1¾ hours, depending on vehicle condition & number of technicians</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="super-wax-detail-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Super Wax Detail+</h2>
+            <div class="services-container">
+                <div>
+                    <h3>Interior Services</h3>
+                    <ul>
+                        <li>Book Now & We'll Come</li>
+                        <li>Vacuum: Carpets, Seats</li>
+                        <li>Shampoo Floor mats</li>
+                        <li>Trunk/ Hatchback vacuum</li>
+                        <li>Dashboard Console & All Doors Detailed</li>
+                        <li>Cupholders</li>
+                        <li>Ash Trays</li>
+                        <li>Door Pockets</li>
+                        <li>UV Protectant</li>
+                        <li>Wipe-down of all Leather or Vinyl</li>
+                        <li>Conditioner Restoring Luster</li>
+                        <li>Air Freshener</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Exterior Services</h3>
+                    <ul>
+                        <li>Clean wheels and tires</li>
+                        <li>Pressure clean wheel wells</li>
+                        <li>Complete outside Soapy Bio-degradable wash</li>
+                        <li>Hand dry with clean microfiber towels to protect paint surface</li>
+                        <li>Impeccable windows & mirrors</li>
+                        <li>Tire shine</li>
+                        <li>Bug and Tar Removal</li>
+                        <li>Polish wheels</li>
+                        <li>Clay bar</li>
+                        <li>Removal of paint contaminants</li>
+                        <li>Apply high quality wax by hand or orbital buffer to all painted surfaces</li>
+                        <li>Exterior dressing of plastics</li>
+                        <li>Service time: 1½-2½ hours, depending on vehicle condition & number of technicians</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="super-interior-only-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Super Interior Only</h2>
+            <div class="services-container">
+                <div>
+                    <h3>Interior Services</h3>
+                    <ul>
+                        <li>Book Now & We'll Come</li>
+                        <li>Sanitize, Disinfect & Deodorize</li>
+                        <li>Deep Shampoo Interior</li>
+                        <li>Vacuum Carpets</li>
+                        <li>Trunk/Hatchback</li>
+                        <li>Clean & Dust</li>
+                        <li>Detail Dashboard Console</li>
+                        <li>Cupholders</li>
+                        <li>Ash Trays</li>
+                        <li>Door Pockets</li>
+                        <li>Deep Clean & Conditioning</li>
+                        <li>Leather or Fabric Seats</li>
+                        <li>Clean Headliner</li>
+                        <li>UV Protectant</li>
+                        <li>Wipe-down of all Leather or Vinyl</li>
+                        <li>Conditioner Restoring</li>
+                        <li>Shampoo Floor Mats</li>
+                        <li>Clean Vents</li>
+                        <li>Clean All Interior Compartments</li>
+                        <li>Air Freshener</li>
+                        <li>Service time: 1½-2½ hours, depending on vehicle condition & number of technicians</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Exterior Services</h3>
+                    <ul>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="super-exterior-only-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Super Exterior Only</h2>
+            <div class="services-container">
+                <div>
+                    <h3>Interior Services</h3>
+                    <ul>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Exterior Services</h3>
+                    <ul>
+                        <li>Book Now & We'll Come</li>
+                        <li>Clay Bar</li>
+                        <li>Removal of harmful paint contaminants</li>
+                        <li>Apply High Quality Wax by hand or Orbital Polisher</li>
+                        <li>Exterior Dressing of Plastic</li>
+                        <li>Detail Rims Wheels & Tires</li>
+                        <li>Pressure Clean Wheel Wells</li>
+                        <li>Complete Soapy Bio-degradable Wash</li>
+                        <li>Microfiber Towel Hand Dry to Protect Paint Finish</li>
+                        <li>Impeccable Windows & Mirrors</li>
+                        <li>Clean All Door Jams & Trunk Seals</li>
+                        <li>Tire Shine</li>
+                        <li>Bug & Tar Removal</li>
+                        <li>Service time: 1½-2 hours</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+     <script>
+        // Show button when scrolled down
+        window.onscroll = function () {
+            const btn = document.getElementById("scrollToTop");
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+
+        // Scroll to top smoothly
+        document.getElementById("scrollToTop").onclick = function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+    </script>
+
+    
+    <script src="js/script.js"></script>
+</body>
+
+</html>
